@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore countries around the world. Discover flags, capitals, populations and more with Country Explorer Mini."
+    />
+
+    <meta name="theme-color" content="#f4f7fc" />
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LUCIDE ICONS -->
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <title>Country Explorer Mini | Explore the World</title>
+  </head>
+  <body>
+    <!-- ========================================== -->
+    <!-- APP WRAPPER -->
+    <!-- ========================================== -->
+
+    <div class="app-wrapper">
+      <!-- ========================================== -->
+      <!-- HEADER -->
+      <!-- ========================================== -->
+
+      <header class="header">
+        <div class="header-container">
+          <a href="#home" class="logo">
+            <span class="logo-icon">
+              <i data-lucide="globe-2"></i>
+            </span>
+
+            <span class="logo-text">
+              Country Explorer
+              <span class="logo-badge">Mini</span>
+            </span>
+          </a>
+
+          <nav class="nav" aria-label="Main navigation">
+            <a href="#home" class="nav-link active">Explore</a>
+            <a href="#countries" class="nav-link">Countries</a>
+            <a href="#about" class="nav-link">About</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ========================================== -->
+      <!-- MAIN -->
+      <!-- ========================================== -->
+
+      <main>
+        <!-- ========================================== -->
+        <!-- HERO SECTION -->
+        <!-- ========================================== -->
+
+        <section class="hero-section" id="home">
+          <div class="hero-overlay"></div>
+
+          <div class="hero-container">
+            <div class="hero-content">
+              <span class="hero-badge">
+                <i data-lucide="compass"></i>
+                Discover the World
+              </span>
+
+              <h1 class="hero-title">
+                Explore the
+                <span>World</span>
+              </h1>
+
+              <p class="hero-description">
+                Discover countries, capitals, populations and more from around
+                the globe.
+              </p>
+            </div>
+
+            <!-- SEARCH & FILTERS -->
+            <div class="explore-controls">
+              <div class="search-box">
+                <i data-lucide="search"></i>
+
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search for a country..."
+                  aria-label="Search countries"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div
+                class="region-filters"
+                role="group"
+                aria-label="Filter by region"
+              >
+                <button
+                  type="button"
+                  class="filter-btn active"
+                  data-region="all"
+                  aria-pressed="true"
+                >
+                  <i data-lucide="globe-2"></i>
+                  All
+                </button>
+
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-region="Europe"
+                  aria-pressed="false"
+                >
+                  Europe
+                </button>
+
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-region="Asia"
+                  aria-pressed="false"
+                >
+                  Asia
+                </button>
+
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-region="Africa"
+                  aria-pressed="false"
+                >
+                  Africa
+                </button>
+
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-region="Americas"
+                  aria-pressed="false"
+                >
+                  Americas
+                </button>
+
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-region="Oceania"
+                  aria-pressed="false"
+                >
+                  Oceania
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- COUNTRIES SECTION -->
+        <!-- ========================================== -->
+
+        <section class="countries-section" id="countries">
+          <div class="section-container">
+            <div class="section-header">
+              <div class="section-heading">
+                <span class="section-accent"></span>
+
+                <div>
+                  <h2>Discover Countries</h2>
+
+                  <p>Browse countries from around the world.</p>
+                </div>
+              </div>
+
+              <div class="results-badge">
+                <i data-lucide="globe-2"></i>
+
+                <span id="countryCountValue">0 Countries</span>
+              </div>
+            </div>
+
+            <!-- LOADING STATE -->
+            <div
+              class="loading-state"
+              id="loadingState"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="loading-spinner"></div>
+              <p>Loading countries...</p>
+            </div>
+
+            <!-- ERROR STATE -->
+            <div class="error-state" id="errorState" role="alert" hidden>
+              <i data-lucide="alert-circle"></i>
+
+              <h3>Something went wrong</h3>
+
+              <p>We couldn't load the countries. Please try again.</p>
+
+              <button type="button" class="retry-btn" id="retryBtn">
+                <i data-lucide="refresh-cw"></i>
+                Try Again
+              </button>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" id="emptyState" hidden>
+              <i data-lucide="search-x"></i>
+
+              <h3>No countries found</h3>
+
+              <p>Try another country name or region.</p>
+            </div>
+
+            <!-- DYNAMIC COUNTRY CARDS -->
+            <div class="countries-grid" id="countriesGrid">
+              <!-- Country cards will be rendered with JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ABOUT SECTION -->
+        <!-- ========================================== -->
+        <section class="about-section" id="about">
+          <div class="section-container">
+            <div class="about-card">
+              <div class="about-icon">
+                <i data-lucide="earth"></i>
+              </div>
+
+              <div class="about-content">
+                <h2>Discover Our World</h2>
+
+                <p>
+                  Country Explorer Mini is a simple web application built with
+                  HTML, CSS and Vanilla JavaScript. Country information is
+                  loaded dynamically using the REST Countries API.
+                </p>
+              </div>
+
+              <a
+                href="https://restcountries.com/"
+                class="about-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                REST Countries API
+                <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ========================================== -->
+      <!-- FOOTER -->
+      <!-- ========================================== -->
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <i data-lucide="globe-2"></i>
+            <span>Country Explorer Mini</span>
+          </div>
+
+          <p>© 2026 Country Explorer Mini. Built with Vanilla JavaScript.</p>
+
+          <a
+            href="https://github.com/JohnyIsBackk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-github"
+            aria-label="GitHub profile"
+          >
+            <i data-lucide="github"></i>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
