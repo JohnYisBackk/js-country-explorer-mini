@@ -6,7 +6,7 @@ Explore countries around the world, search by name, filter by continent, and dis
 
 ## 🌐 Live Demo
 
-[View Live Demo]()
+[View Live Demo](https://johnyisbackk.github.io/js-country-explorer-mini/)
 
 ## 📸 Preview
 
